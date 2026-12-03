@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-Component Mixture Escape Room</title>
+<style>
+:root{--navy:#14283e;--blue:#176b87;--teal:#dff4f1;--gold:#f3bd50;--ink:#203040;--paper:#f3f7fa;--green:#23734d;--red:#a83232}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:28px 18px}
+.wrap{max-width:950px;margin:auto;padding:22px}
+h1{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}header p{max-width:760px;margin:10px 0 0}
+.hud{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.pill{background:white;border:1px solid #d4e0e8;border-radius:12px;padding:10px 15px;font-weight:bold}
+.progress{height:10px;background:#d7e2e9;border-radius:20px;overflow:hidden;margin:10px 0 20px}.bar{height:100%;width:0;background:var(--gold);transition:width .3s}
+.card{background:white;border:1px solid #d8e2e8;border-radius:16px;padding:clamp(18px,4vw,30px);box-shadow:0 6px 20px #14283e12}
+.stage{display:none}.stage.active{display:block}.stage h2{color:var(--blue);margin-top:0}
+.question{margin:20px 0;padding:16px;background:#f4f8fa;border-radius:12px;border:1px solid #dce7ed}
+label.option{display:block;background:white;border:1px solid #d1dce3;border-radius:8px;padding:11px;margin:9px 0;cursor:pointer}
+label.option:hover{border-color:var(--blue)}input[type=radio]{margin-right:9px}
+input[type=text],input[type=number]{padding:11px;border:1px solid #aabac5;border-radius:8px;font-size:1rem;width:min(100%,320px)}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 18px;font-size:1rem;font-weight:bold;cursor:pointer;margin:8px 8px 0 0}
+button:hover{filter:brightness(.92)}button.secondary{background:#e7eef3;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
+.feedback{font-weight:bold;margin-top:12px;min-height:24px}.good{color:var(--green)}.bad{color:var(--red)}
+.hint{color:#526574;font-size:.95rem}.complete{background:#e4f5e9;border:1px solid #9ac9aa;border-radius:12px;padding:16px;margin-top:18px}
+footer{color:#526574;font-size:.85rem;padding:20px 0}
+@media(max-width:600px){.wrap{padding:14px}.hud{gap:6px}.pill{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p><strong>PHYSICAL SCIENCE · UNIT 4</strong></p>
+<h1>4-Component Mixture Escape Room</h1>
+<p>Your lab is locked! Solve each challenge in order to separate sand, salt, water, and isopropyl alcohol. Every question must be correct to unlock the next chamber.</p>
+</div></header>
+<main class="wrap">
+<div class="hud"><div class="pill" id="progressText">Chambers cleared: 0 / 4</div><div class="pill" id="lockText">🔒 Chamber 1 active</div><div class="pill" id="timer">Time: 00:00</div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="card">
+<div class="stage active" id="stage1">
+<h2>Chamber 1 — The Solid Trap</h2>
+<p><strong>Mixture:</strong> sand + salt + water + isopropyl alcohol</p>
+<p>Choose the best method to remove the sand first. Sand does not dissolve in the liquid mixture, while salt does.</p>
+<div class="question"><strong>1. Which separation technique should remove the insoluble sand?</strong>
+<label class="option"><input type="radio" name="q1" value="a">Evaporation</label>
+<label class="option"><input type="radio" name="q1" value="b">Filtration</label>
+<label class="option"><input type="radio" name="q1" value="c">Distillation</label></div>
+<div class="question"><strong>2. After filtering, where should the sand be?</strong>
+<label class="option"><input type="radio" name="q2" value="a">In the filtrate (liquid that passes through)</label>
+<label class="option"><input type="radio" name="q2" value="b">Dissolved evenly in the liquid</label>
+<label class="option"><input type="radio" name="q2" value="c">On the filter paper as residue</label></div>
+<button onclick="checkStage(1)">Check answers & unlock</button><p class="feedback" id="feedback1" aria-live="polite"></p>
+</div>
+<div class="stage" id="stage2">
+<h2>Chamber 2 — The Boiling-Point Gate</h2>
+<p>The filtrate contains dissolved salt, water, and isopropyl alcohol. Isopropyl alcohol boils at about 82.6°C; water boils at 100°C.</p>
+<div class="question"><strong>1. Which property allows the liquids to be separated by distillation?</strong>
+<label class="option"><input type="radio" name="q3" value="a">Color</label>
+<label class="option"><input type="radio" name="q3" value="b">Boiling point</label>
+<label class="option"><input type="radio" name="q3" value="c">Magnetism</label></div>
+<div class="question"><strong>2. Which liquid should vaporize and be collected first under a suitable distillation setup?</strong>
+<label class="option"><input type="radio" name="q4" value="a">Isopropyl alcohol</label>
+<label class="option"><input type="radio" name="q4" value="b">Salt</label>
+<label class="option"><input type="radio" name="q4" value="c">Water</label></div>
+<button onclick="checkStage(2)">Check answers & unlock</button><p class="feedback" id="feedback2" aria-live="polite"></p>
+<p class="hint">Safety note: Isopropyl alcohol is flammable. Heating/distillation is teacher-supervised only, using approved lab equipment and safety procedures.</p>
+</div>
+<div class="stage" id="stage3">
+<h2>Chamber 3 — The Crystal Vault</h2>
+<p>After distillation, the flask contains salt dissolved in water. You need to recover the salt.</p>
+<div class="question"><strong>1. Which technique can remove the water and leave salt crystals behind?</strong>
+<label class="option"><input type="radio" name="q5" value="a">Filtration alone</label>
+<label class="option"><input type="radio" name="q5" value="b">Evaporation</label>
+<label class="option"><input type="radio" name="q5" value="c">Magnetic separation</label></div>
+<div class="question"><strong>2. Why does the salt remain after the water evaporates?</strong>
+<label class="option"><input type="radio" name="q6" value="a">Salt is nonvolatile under these conditions and does not evaporate with the water</label>
+<label class="option"><input type="radio" name="q6" value="b">Salt changes into a magnet</label>
+<label class="option"><input type="radio" name="q6" value="c">Salt has a lower boiling point than water</label></div>
+<button onclick="checkStage(3)">Check answers & unlock</button><p class="feedback" id="feedback3" aria-live="polite"></p>
+</div>
+<div class="stage" id="stage4">
+<h2>Chamber 4 — The Mass Ledger</h2>
+<p>Use the measurements below. Enter each answer to <strong>2 decimal places</strong>. For percentage answers, enter the number only (example: 19.81).</p>
+<ul>
+<li>Empty collection container: 89.32 g</li><li>Container + original mixture: 107.95 g</li>
+<li>Empty sand dish: 12.98 g</li><li>Sand dish + sand: 16.67 g</li>
+<li>Empty alcohol container: 40.71 g</li><li>Alcohol container + alcohol: 45.11 g</li>
+<li>Empty salt dish: 102.62 g</li><li>Salt dish + salt: 105.55 g</li>
+</ul>
+<div class="question"><strong>1. What is the total mass of the original mixture (g)?</strong><br><input type="number" step="0.01" id="a1" placeholder="Mass in grams"></div>
+<div class="question"><strong>2. What is the mass of the water (g)?</strong><br><input type="number" step="0.01" id="a2" placeholder="Mass in grams"></div>
+<div class="question"><strong>3. What percentage of the mixture is sand (%)?</strong><br><input type="number" step="0.01" id="a3" placeholder="Percent"></div>
+<div class="question"><strong>4. What percentage of the mixture is water (%)?</strong><br><input type="number" step="0.01" id="a4" placeholder="Percent"></div>
+<button onclick="checkStage(4)">Verify mass ledger & unlock exit</button><p class="feedback" id="feedback4" aria-live="polite"></p>
+</div>
+<div class="stage" id="stage5">
+<div class="complete"><h2>🎉 Lab Escape Successful!</h2><p>You completed all four chambers and accounted for the mixture.</p>
+<p><strong>Verified results:</strong> Total mixture = 18.63 g · Water = 7.61 g · Sand = 19.81% · Water = 40.85%</p>
+<p><strong>Master cipher:</strong> 1863-761-1981-4085</p>
+<p id="finalTime"></p></div>
+<button class="secondary" onclick="location.reload()">Restart game</button>
+</div>
+</section>
+<footer>Teacher note: This browser-only game checks answers on the student device. It does not send student scores or answers to the teacher.</footer>
+</main>
+<script>
+let current=1, start=Date.now();
+setInterval(()=>{let s=Math.floor((Date.now()-start)/1000);document.getElementById('timer').textContent='Time: '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+const keys={1:{q1:'b',q2:'c'},2:{q3:'b',q4:'a'},3:{q5:'b',q6:'a'}};
+function showStage(n){document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));document.getElementById('stage'+n).classList.add('active');current=n;document.getElementById('lockText').textContent=n<5?'🔒 Chamber '+n+' active':'🔓 Exit unlocked';}
+function checkStage(n){
+ let ok=true;
+ if(n<4){for(const [q,ans] of Object.entries(keys[n])){let chosen=document.querySelector('input[name="'+q+'"]:checked');if(!chosen||chosen.value!==ans)ok=false;}}
+ else{
+  const vals=[Number(document.getElementById('a1').value),Number(document.getElementById('a2').value),Number(document.getElementById('a3').value),Number(document.getElementById('a4').value)];
+  const correct=[18.63,7.61,19.81,40.85];ok=vals.every((v,i)=>Number.isFinite(v)&&Math.abs(v-correct[i])<0.011);
+ }
+ const f=document.getElementById('feedback'+n);
+ if(ok){f.className='feedback good';f.textContent=n<4?'Correct! Chamber cleared. The next chamber is unlocked.':'All calculations verified. Exit unlocked!';document.getElementById('progressText').textContent='Chambers cleared: '+n+' / 4';document.getElementById('bar').style.width=(n*25)+'%';showStage(n+1);if(n===4){let s=Math.floor((Date.now()-start)/1000);document.getElementById('finalTime').textContent='Your escape time: '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}}
+ else{f.className='feedback bad';f.textContent=n===4?'Not quite. Recheck each subtraction and divide each component mass by 18.63 g, then multiply by 100.':'Not quite yet. Review the chamber clues and try again. You must answer every question correctly to continue.';}
+}
+</script>
+</body>
+</html>
